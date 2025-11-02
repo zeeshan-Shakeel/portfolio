@@ -1,25 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  images: {
-    unoptimized: true,
-  },
+  output: 'export', // ✅ required for static hosting like GitHub Pages
+  images: { unoptimized: true }, // ✅ fixes image issues
   reactStrictMode: true,
   experimental: {
     optimizePackageImports: ["framer-motion"],
-    // Force rebuild on every change
-    isrMemoryCacheSize: 0,
   },
-  webpack: (config, { isServer }) => {
-    config.cache = false;
-    return config;
-  },
-  staticPageGenerationTimeout: 120,
-}
+  turbopack: {}, // ✅ explicitly use Turbopack (Next.js 16 default)
+};
 
-export default nextConfig
+export default nextConfig;
